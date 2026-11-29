@@ -1,0 +1,141 @@
+/* Applique un calcul de taille plus simple à tous les éléments */
+* {
+
+  box-sizing: border-box;
+  
+}
+
+/* Style général de la page */
+body{
+  margin: 0;
+  background-color: #eef0de;
+  max-height:   100% ;
+  max-width: 100%;
+  
+}
+
+/* Barre de navigation */
+.site-header {
+  position: relative;
+  z-index: 10;
+  min-height: 72px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #dfae0d;
+}
+
+/* Nom et logo du site */
+.logo {
+  color: white;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Menu affiché sur les grands écrans */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+}
+
+/* Liens du menu */
+.menu a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.2s;
+  position: relative;
+ 
+}
+
+/* Couleur des liens quand on passe la souris dessus */
+.menu a:hover {
+  color: #eb0a0a;
+    font-size: 1.3rem;
+  font-weight: bold;
+  transition: scale 0.2s;
+}
+
+/* Cache la case à cocher qui contrôle le menu */
+.menu-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Bouton hamburger visible sur toutes les tailles d’écran */
+.trois-trait {
+  display: grid;
+  width: 46px;
+  height: 35px;
+  padding: 5px;
+  align-content: center;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.trois-trait span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  padding: 0;
+  background-color: #df0d0d;
+  border-radius: 50px;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0 6%;
+  background: #dfae0d;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.menu a {
+  padding: 12px 0;
+}
+
+/* Affiche le menu quand la case est cochée */
+.menu-toggle:checked ~ .menu {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-toggle:focus-visible + .trois-trait {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* Donne un peu d’espace à la section de démonstration */
+main section {
+  padding: 40px 6%;
+
+}
+
+/* Adaptation du menu aux petits écrans */
+@media (max-width: 768px) {
+  /* Réduit la hauteur de la barre sur mobile */
+  .site-header {
+    min-height: 68px;
+  }
+
+  .menu {
+    left: 0;
+    right: 0;
+  }
+}
